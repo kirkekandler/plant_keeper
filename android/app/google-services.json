@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "684130756040",
+    "project_id": "plant-keeper-kikand",
+    "storage_bucket": "plant-keeper-kikand.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:684130756040:android:6af4b45cb66a78ae6b0cfd",
+        "android_client_info": {
+          "package_name": "ee.kikand.plantkeeper"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBxhnK9uhB_91J-aiL_8s9w-5zZPyiGwtE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:684130756040:android:dbc74ef2dd76d5936b0cfd",
+        "android_client_info": {
+          "package_name": "ee.kikand.plantkeeper.plant_keeper"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBxhnK9uhB_91J-aiL_8s9w-5zZPyiGwtE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
