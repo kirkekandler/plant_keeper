@@ -26,6 +26,7 @@ class AddPlant extends _$AddPlant {
     required String nickname,
     required String species,
     required int frequency,
+    required DateTime lastWatered,
     File? imageFile,
   }) async {
     isLoading = true;
@@ -78,7 +79,7 @@ class AddPlant extends _$AddPlant {
         nickname: nickname,
         species: species,
         waterFrequencyDays: frequency,
-        lastWatered: DateTime.now(),
+        lastWatered: lastWatered,
         imageUrl: imageUrl,
         thumbnailUrl: thumbnailUrl,
         imageName: fileName,

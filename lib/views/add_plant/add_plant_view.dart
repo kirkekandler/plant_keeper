@@ -7,7 +7,8 @@ import 'package:go_router/go_router.dart';
 import 'package:plant_keeper/state/plants/providers/add_plant_provider.dart';
 import '../../state/auth/providers/user_id_provider.dart';
 import '../../typedef/user_id.dart';
-import '../components/plant/image_source_modal.dart';
+import '../components/plant/date_selector_view.dart';
+import '../components/plant/image_source_modal_view.dart';
 
 class AddPlantView extends ConsumerStatefulWidget {
   const AddPlantView({super.key});
@@ -21,12 +22,15 @@ class _AddPlantViewState extends ConsumerState<AddPlantView> {
   late final TextEditingController speciesController;
   double _frequency = 7;
   File? _imageFile;
+  DateTime _lastWatered = DateTime.now();
+  bool isAddButtonEnabled = false;
 
   @override
   void initState() {
     super.initState();
     nicknameController = TextEditingController();
     speciesController = TextEditingController();
+    nicknameController.addListener(_updateAddButtonState);
   }
 
   @override
@@ -34,6 +38,12 @@ class _AddPlantViewState extends ConsumerState<AddPlantView> {
     nicknameController.dispose();
     speciesController.dispose();
     super.dispose();
+  }
+
+  void _updateAddButtonState() {
+    setState(() {
+      isAddButtonEnabled = nicknameController.text.isNotEmpty;
+    });
   }
 
   @override
@@ -53,7 +63,7 @@ class _AddPlantViewState extends ConsumerState<AddPlantView> {
             Center(
               child: GestureDetector(
                 onTap: () async {
-                  final File? selectedFile = await ImageSourceModal.show(
+                  final File? selectedFile = await ImageSourceModalView.show(
                     context,
                   );
 
@@ -109,6 +119,17 @@ class _AddPlantViewState extends ConsumerState<AddPlantView> {
             ),
 
             SizedBox(height: 20),
+
+            DateSelectorView(
+              selectedDate: _lastWatered,
+              onDateChanged: (newDate) {
+                setState(() {
+                  _lastWatered = newDate;
+                });
+              },
+            ),
+            SizedBox(height: 20),
+
             Text("Watering Frequency: ${_frequency.toInt()} days"),
             Slider(
               value: _frequency,
@@ -131,27 +152,30 @@ class _AddPlantViewState extends ConsumerState<AddPlantView> {
                     borderRadius: BorderRadius.circular(12),
                   ),
                 ),
-                onPressed: () async {
-                  FocusManager.instance.primaryFocus?.unfocus();
+                onPressed: isAddButtonEnabled
+                    ? () async {
+                        FocusManager.instance.primaryFocus?.unfocus();
 
-                  final UserId? userId = ref.read(userIdProvider);
-                  if (userId == null) {
-                    return;
-                  }
+                        final UserId? userId = ref.read(userIdProvider);
+                        if (userId == null) {
+                          return;
+                        }
 
-                  final bool isSaved = await ref
-                      .read(addPlantProvider.notifier)
-                      .savePlant(
-                        userId: userId,
-                        nickname: nicknameController.text,
-                        species: speciesController.text,
-                        frequency: _frequency.toInt(),
-                        imageFile: _imageFile,
-                      );
-                  if (isSaved && context.mounted) {
-                    context.pop();
-                  }
-                },
+                        final bool isSaved = await ref
+                            .read(addPlantProvider.notifier)
+                            .savePlant(
+                              userId: userId,
+                              nickname: nicknameController.text,
+                              species: speciesController.text,
+                              frequency: _frequency.toInt(),
+                              lastWatered: _lastWatered,
+                              imageFile: _imageFile,
+                            );
+                        if (isSaved && context.mounted) {
+                          context.pop();
+                        }
+                      }
+                    : null,
                 child: Text("Save Plant"),
               ),
             ),

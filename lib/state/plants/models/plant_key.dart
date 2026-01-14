@@ -7,7 +7,6 @@ class PlantKey {
   static const species = 'species';
   static const waterFrequencyDays = 'water_frequency_days';
   static const lastWatered = 'last_watered';
-  static const createdAt = 'created_at';
   static const thumbnailUrl = 'thumbnail_url';
   static const imageUrl = 'image_url';
   static const imageName = 'image_name';

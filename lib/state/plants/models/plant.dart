@@ -1,7 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:plant_keeper/state/converters/server_timestamp_converter.dart';
 import 'package:plant_keeper/state/plants/models/plant_key.dart';
 import 'package:plant_keeper/typedef/user_id.dart';
+import '../../utils/server_timestamp_converter.dart';
 
 part 'plant.freezed.dart';
 part 'plant.g.dart';

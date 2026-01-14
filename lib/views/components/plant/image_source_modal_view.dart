@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 
 import '../../../state/plants/helpers/image_picker_helper.dart';
 
-class ImageSourceModal extends StatelessWidget {
-  const ImageSourceModal({super.key});
+class ImageSourceModalView extends StatelessWidget {
+  const ImageSourceModalView({super.key});
 
   static Future<File?> show(BuildContext context) async {
     return await showModalBottomSheet<File?>(
@@ -13,7 +13,7 @@ class ImageSourceModal extends StatelessWidget {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
-      builder: (context) => const ImageSourceModal(),
+      builder: (context) => const ImageSourceModalView(),
     );
   }
 

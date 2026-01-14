@@ -1,11 +1,11 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 
-class PlantImagePicker extends StatelessWidget {
+class PlantImagePickerView extends StatelessWidget {
   final File? imageFile;
   final VoidCallback onTap;
 
-  const PlantImagePicker({
+  const PlantImagePickerView({
     super.key,
     required this.imageFile,
     required this.onTap,
