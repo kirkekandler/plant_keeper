@@ -21,6 +21,11 @@ _Plant _$PlantFromJson(Map<String, dynamic> json) => _Plant(
   aspectRatio: (json['aspect_ratio'] as num?)?.toDouble() ?? 1.0,
   thumbnailStorageId: json['thumbnail_storage_id'] as String?,
   originalImageStorageId: json['original_image_storage_id'] as String?,
+  description: json['description'] as String?,
+  sunlight: (json['sunlight'] as List<dynamic>?)
+      ?.map((e) => e as String)
+      .toList(),
+  soil: (json['soil'] as List<dynamic>?)?.map((e) => e as String).toList(),
 );
 
 Map<String, dynamic> _$PlantToJson(_Plant instance) => <String, dynamic>{
@@ -35,4 +40,7 @@ Map<String, dynamic> _$PlantToJson(_Plant instance) => <String, dynamic>{
   'aspect_ratio': instance.aspectRatio,
   'thumbnail_storage_id': instance.thumbnailStorageId,
   'original_image_storage_id': instance.originalImageStorageId,
+  'description': instance.description,
+  'sunlight': instance.sunlight,
+  'soil': instance.soil,
 };

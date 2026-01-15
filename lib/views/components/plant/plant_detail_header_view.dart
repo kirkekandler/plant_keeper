@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:plant_keeper/state/plants/models/plant.dart';
 
-class PlantDetailHeader extends StatelessWidget {
+class PlantDetailHeaderView extends StatelessWidget {
   final Plant plant;
 
-  const PlantDetailHeader({super.key, required this.plant});
+  const PlantDetailHeaderView({super.key, required this.plant});
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +39,7 @@ class PlantDetailHeader extends StatelessWidget {
           top: 50, right: 20,
           child: _buildCircleBtn(
             icon: Icons.edit,
-            onTap: () { /* TODO: Ava muutmisvaade */ },
+            onTap: () { context.push('/edit-plant', extra: plant); },
           ),
         ),
       ],

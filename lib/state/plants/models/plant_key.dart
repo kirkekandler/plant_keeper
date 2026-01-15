@@ -13,6 +13,9 @@ class PlantKey {
   static const aspectRatio = 'aspect_ratio';
   static const thumbnailStorageId = 'thumbnail_storage_id';
   static const originalImageStorageId = 'original_image_storage_id';
+  static const description = 'description';
+  static const sunlight = 'sunlight';
+  static const soil = 'soil';
 
   const PlantKey._();
 }

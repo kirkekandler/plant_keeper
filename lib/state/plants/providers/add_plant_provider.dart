@@ -7,7 +7,6 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../typedef/is_loading.dart';
 import 'package:uuid/uuid.dart';
-
 import '../../constants/image_constants.dart';
 import '../../constants/supabase_constants.dart';
 import '../models/plant.dart';
@@ -28,11 +27,19 @@ class AddPlant extends _$AddPlant {
     required int frequency,
     required DateTime lastWatered,
     File? imageFile,
+
+    String? apiImageUrl,
+    String? apiThumbnailUrl,
+
+    String? description,
+    List<String>? sunlight,
+    List<String>? soil,
+
   }) async {
     isLoading = true;
 
-    String? imageUrl;
-    String? thumbnailUrl;
+    String? finalImageUrl;
+    String? finalThumbnailUrl;
     String? fileName;
     String? thumbnailRef;
     String? imageRef;
@@ -62,7 +69,7 @@ class AddPlant extends _$AddPlant {
               thumbnailUint8List,
             );
 
-        thumbnailUrl = SupabaseConstants.downloadUrl + thumbnailRef;
+        finalImageUrl = SupabaseConstants.downloadUrl + thumbnailRef;
 
         imageRef = await Supabase.instance.client.storage
             .from(SupabaseConstants.users)
@@ -71,8 +78,14 @@ class AddPlant extends _$AddPlant {
               imageFile,
             );
 
-        imageUrl = SupabaseConstants.downloadUrl + imageRef;
+        finalThumbnailUrl = SupabaseConstants.downloadUrl + imageRef;
       }
+
+      else if (apiImageUrl != null) {
+        finalImageUrl = apiImageUrl;
+        finalThumbnailUrl = apiThumbnailUrl ?? apiImageUrl;
+      }
+
 
       final plantPayload = Plant(
         userId: userId,
@@ -80,11 +93,15 @@ class AddPlant extends _$AddPlant {
         species: species,
         waterFrequencyDays: frequency,
         lastWatered: lastWatered,
-        imageUrl: imageUrl,
-        thumbnailUrl: thumbnailUrl,
+        imageUrl: finalImageUrl,
+        thumbnailUrl: finalThumbnailUrl,
         imageName: fileName,
         thumbnailStorageId: thumbnailRef,
         originalImageStorageId: imageRef,
+
+        description: description,
+        sunlight: sunlight,
+        soil: soil
       );
 
       await FirebaseFirestore.instance

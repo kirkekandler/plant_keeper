@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:plant_keeper/views/components/plant/plant_detail_header.dart';
+import 'package:plant_keeper/views/components/plant/plant_detail_header_view.dart';
 import 'package:plant_keeper/views/components/plant/plant_info_row.dart';
 import 'package:plant_keeper/views/components/plant/water_plant_button.dart';
 import '../../../state/plants/models/plant.dart';
@@ -20,7 +20,7 @@ class PlantDetailBodyView extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              PlantDetailHeader(plant: plant),
+              PlantDetailHeaderView(plant: plant),
 
               Padding(
                 padding: const EdgeInsets.all(24.0),

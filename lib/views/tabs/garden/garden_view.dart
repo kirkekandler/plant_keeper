@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import '../../../state/plants/providers/user_plants_provider.dart';
 import '../../add_plant/add_plant_view.dart';
 import '../../components/plant/plant_card_view.dart';
@@ -71,7 +72,7 @@ class GardenView extends ConsumerWidget {
         ),
         child: Icon(Icons.add, color: Colors.white),
         onPressed: () {
-          Navigator.push(context, MaterialPageRoute(builder: (_) => AddPlantView()));
+          context.push('/add-plant');
         },
       ),
     );

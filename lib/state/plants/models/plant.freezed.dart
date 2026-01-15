@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Plant {
 
-@JsonKey(includeToJson: false) String? get id;@JsonKey(name: PlantKey.userId) UserId get userId;@JsonKey(name: PlantKey.nickname) String get nickname;@JsonKey(name: PlantKey.species) String? get species;@JsonKey(name: PlantKey.waterFrequencyDays) int get waterFrequencyDays;@JsonKey(name: PlantKey.lastWatered)@ServerTimestampConverter() DateTime get lastWatered;@JsonKey(name: PlantKey.imageUrl) String? get imageUrl;@JsonKey(name: PlantKey.thumbnailUrl) String? get thumbnailUrl;@JsonKey(name: PlantKey.imageName) String? get imageName;@JsonKey(name: PlantKey.aspectRatio) double get aspectRatio;@JsonKey(name: PlantKey.thumbnailStorageId) String? get thumbnailStorageId;@JsonKey(name: PlantKey.originalImageStorageId) String? get originalImageStorageId;
+@JsonKey(includeToJson: false) String? get id;@JsonKey(name: PlantKey.userId) UserId get userId;@JsonKey(name: PlantKey.nickname) String get nickname;@JsonKey(name: PlantKey.species) String? get species;@JsonKey(name: PlantKey.waterFrequencyDays) int get waterFrequencyDays;@JsonKey(name: PlantKey.lastWatered)@ServerTimestampConverter() DateTime get lastWatered;@JsonKey(name: PlantKey.imageUrl) String? get imageUrl;@JsonKey(name: PlantKey.thumbnailUrl) String? get thumbnailUrl;@JsonKey(name: PlantKey.imageName) String? get imageName;@JsonKey(name: PlantKey.aspectRatio) double get aspectRatio;@JsonKey(name: PlantKey.thumbnailStorageId) String? get thumbnailStorageId;@JsonKey(name: PlantKey.originalImageStorageId) String? get originalImageStorageId;@JsonKey(name: PlantKey.description) String? get description;@JsonKey(name: PlantKey.sunlight) List<String>? get sunlight;@JsonKey(name: PlantKey.soil) List<String>? get soil;
 /// Create a copy of Plant
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $PlantCopyWith<Plant> get copyWith => _$PlantCopyWithImpl<Plant>(this as Plant, 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Plant&&(identical(other.id, id) || other.id == id)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.nickname, nickname) || other.nickname == nickname)&&(identical(other.species, species) || other.species == species)&&(identical(other.waterFrequencyDays, waterFrequencyDays) || other.waterFrequencyDays == waterFrequencyDays)&&(identical(other.lastWatered, lastWatered) || other.lastWatered == lastWatered)&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl)&&(identical(other.thumbnailUrl, thumbnailUrl) || other.thumbnailUrl == thumbnailUrl)&&(identical(other.imageName, imageName) || other.imageName == imageName)&&(identical(other.aspectRatio, aspectRatio) || other.aspectRatio == aspectRatio)&&(identical(other.thumbnailStorageId, thumbnailStorageId) || other.thumbnailStorageId == thumbnailStorageId)&&(identical(other.originalImageStorageId, originalImageStorageId) || other.originalImageStorageId == originalImageStorageId));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Plant&&(identical(other.id, id) || other.id == id)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.nickname, nickname) || other.nickname == nickname)&&(identical(other.species, species) || other.species == species)&&(identical(other.waterFrequencyDays, waterFrequencyDays) || other.waterFrequencyDays == waterFrequencyDays)&&(identical(other.lastWatered, lastWatered) || other.lastWatered == lastWatered)&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl)&&(identical(other.thumbnailUrl, thumbnailUrl) || other.thumbnailUrl == thumbnailUrl)&&(identical(other.imageName, imageName) || other.imageName == imageName)&&(identical(other.aspectRatio, aspectRatio) || other.aspectRatio == aspectRatio)&&(identical(other.thumbnailStorageId, thumbnailStorageId) || other.thumbnailStorageId == thumbnailStorageId)&&(identical(other.originalImageStorageId, originalImageStorageId) || other.originalImageStorageId == originalImageStorageId)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other.sunlight, sunlight)&&const DeepCollectionEquality().equals(other.soil, soil));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,userId,nickname,species,waterFrequencyDays,lastWatered,imageUrl,thumbnailUrl,imageName,aspectRatio,thumbnailStorageId,originalImageStorageId);
+int get hashCode => Object.hash(runtimeType,id,userId,nickname,species,waterFrequencyDays,lastWatered,imageUrl,thumbnailUrl,imageName,aspectRatio,thumbnailStorageId,originalImageStorageId,description,const DeepCollectionEquality().hash(sunlight),const DeepCollectionEquality().hash(soil));
 
 @override
 String toString() {
-  return 'Plant(id: $id, userId: $userId, nickname: $nickname, species: $species, waterFrequencyDays: $waterFrequencyDays, lastWatered: $lastWatered, imageUrl: $imageUrl, thumbnailUrl: $thumbnailUrl, imageName: $imageName, aspectRatio: $aspectRatio, thumbnailStorageId: $thumbnailStorageId, originalImageStorageId: $originalImageStorageId)';
+  return 'Plant(id: $id, userId: $userId, nickname: $nickname, species: $species, waterFrequencyDays: $waterFrequencyDays, lastWatered: $lastWatered, imageUrl: $imageUrl, thumbnailUrl: $thumbnailUrl, imageName: $imageName, aspectRatio: $aspectRatio, thumbnailStorageId: $thumbnailStorageId, originalImageStorageId: $originalImageStorageId, description: $description, sunlight: $sunlight, soil: $soil)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $PlantCopyWith<$Res>  {
   factory $PlantCopyWith(Plant value, $Res Function(Plant) _then) = _$PlantCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(includeToJson: false) String? id,@JsonKey(name: PlantKey.userId) UserId userId,@JsonKey(name: PlantKey.nickname) String nickname,@JsonKey(name: PlantKey.species) String? species,@JsonKey(name: PlantKey.waterFrequencyDays) int waterFrequencyDays,@JsonKey(name: PlantKey.lastWatered)@ServerTimestampConverter() DateTime lastWatered,@JsonKey(name: PlantKey.imageUrl) String? imageUrl,@JsonKey(name: PlantKey.thumbnailUrl) String? thumbnailUrl,@JsonKey(name: PlantKey.imageName) String? imageName,@JsonKey(name: PlantKey.aspectRatio) double aspectRatio,@JsonKey(name: PlantKey.thumbnailStorageId) String? thumbnailStorageId,@JsonKey(name: PlantKey.originalImageStorageId) String? originalImageStorageId
+@JsonKey(includeToJson: false) String? id,@JsonKey(name: PlantKey.userId) UserId userId,@JsonKey(name: PlantKey.nickname) String nickname,@JsonKey(name: PlantKey.species) String? species,@JsonKey(name: PlantKey.waterFrequencyDays) int waterFrequencyDays,@JsonKey(name: PlantKey.lastWatered)@ServerTimestampConverter() DateTime lastWatered,@JsonKey(name: PlantKey.imageUrl) String? imageUrl,@JsonKey(name: PlantKey.thumbnailUrl) String? thumbnailUrl,@JsonKey(name: PlantKey.imageName) String? imageName,@JsonKey(name: PlantKey.aspectRatio) double aspectRatio,@JsonKey(name: PlantKey.thumbnailStorageId) String? thumbnailStorageId,@JsonKey(name: PlantKey.originalImageStorageId) String? originalImageStorageId,@JsonKey(name: PlantKey.description) String? description,@JsonKey(name: PlantKey.sunlight) List<String>? sunlight,@JsonKey(name: PlantKey.soil) List<String>? soil
 });
 
 
@@ -65,7 +65,7 @@ class _$PlantCopyWithImpl<$Res>
 
 /// Create a copy of Plant
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? userId = null,Object? nickname = null,Object? species = freezed,Object? waterFrequencyDays = null,Object? lastWatered = null,Object? imageUrl = freezed,Object? thumbnailUrl = freezed,Object? imageName = freezed,Object? aspectRatio = null,Object? thumbnailStorageId = freezed,Object? originalImageStorageId = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? userId = null,Object? nickname = null,Object? species = freezed,Object? waterFrequencyDays = null,Object? lastWatered = null,Object? imageUrl = freezed,Object? thumbnailUrl = freezed,Object? imageName = freezed,Object? aspectRatio = null,Object? thumbnailStorageId = freezed,Object? originalImageStorageId = freezed,Object? description = freezed,Object? sunlight = freezed,Object? soil = freezed,}) {
   return _then(_self.copyWith(
 id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String?,userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
@@ -79,7 +79,10 @@ as String?,imageName: freezed == imageName ? _self.imageName : imageName // igno
 as String?,aspectRatio: null == aspectRatio ? _self.aspectRatio : aspectRatio // ignore: cast_nullable_to_non_nullable
 as double,thumbnailStorageId: freezed == thumbnailStorageId ? _self.thumbnailStorageId : thumbnailStorageId // ignore: cast_nullable_to_non_nullable
 as String?,originalImageStorageId: freezed == originalImageStorageId ? _self.originalImageStorageId : originalImageStorageId // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String?,sunlight: freezed == sunlight ? _self.sunlight : sunlight // ignore: cast_nullable_to_non_nullable
+as List<String>?,soil: freezed == soil ? _self.soil : soil // ignore: cast_nullable_to_non_nullable
+as List<String>?,
   ));
 }
 
@@ -164,10 +167,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(includeToJson: false)  String? id, @JsonKey(name: PlantKey.userId)  UserId userId, @JsonKey(name: PlantKey.nickname)  String nickname, @JsonKey(name: PlantKey.species)  String? species, @JsonKey(name: PlantKey.waterFrequencyDays)  int waterFrequencyDays, @JsonKey(name: PlantKey.lastWatered)@ServerTimestampConverter()  DateTime lastWatered, @JsonKey(name: PlantKey.imageUrl)  String? imageUrl, @JsonKey(name: PlantKey.thumbnailUrl)  String? thumbnailUrl, @JsonKey(name: PlantKey.imageName)  String? imageName, @JsonKey(name: PlantKey.aspectRatio)  double aspectRatio, @JsonKey(name: PlantKey.thumbnailStorageId)  String? thumbnailStorageId, @JsonKey(name: PlantKey.originalImageStorageId)  String? originalImageStorageId)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(includeToJson: false)  String? id, @JsonKey(name: PlantKey.userId)  UserId userId, @JsonKey(name: PlantKey.nickname)  String nickname, @JsonKey(name: PlantKey.species)  String? species, @JsonKey(name: PlantKey.waterFrequencyDays)  int waterFrequencyDays, @JsonKey(name: PlantKey.lastWatered)@ServerTimestampConverter()  DateTime lastWatered, @JsonKey(name: PlantKey.imageUrl)  String? imageUrl, @JsonKey(name: PlantKey.thumbnailUrl)  String? thumbnailUrl, @JsonKey(name: PlantKey.imageName)  String? imageName, @JsonKey(name: PlantKey.aspectRatio)  double aspectRatio, @JsonKey(name: PlantKey.thumbnailStorageId)  String? thumbnailStorageId, @JsonKey(name: PlantKey.originalImageStorageId)  String? originalImageStorageId, @JsonKey(name: PlantKey.description)  String? description, @JsonKey(name: PlantKey.sunlight)  List<String>? sunlight, @JsonKey(name: PlantKey.soil)  List<String>? soil)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Plant() when $default != null:
-return $default(_that.id,_that.userId,_that.nickname,_that.species,_that.waterFrequencyDays,_that.lastWatered,_that.imageUrl,_that.thumbnailUrl,_that.imageName,_that.aspectRatio,_that.thumbnailStorageId,_that.originalImageStorageId);case _:
+return $default(_that.id,_that.userId,_that.nickname,_that.species,_that.waterFrequencyDays,_that.lastWatered,_that.imageUrl,_that.thumbnailUrl,_that.imageName,_that.aspectRatio,_that.thumbnailStorageId,_that.originalImageStorageId,_that.description,_that.sunlight,_that.soil);case _:
   return orElse();
 
 }
@@ -185,10 +188,10 @@ return $default(_that.id,_that.userId,_that.nickname,_that.species,_that.waterFr
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(includeToJson: false)  String? id, @JsonKey(name: PlantKey.userId)  UserId userId, @JsonKey(name: PlantKey.nickname)  String nickname, @JsonKey(name: PlantKey.species)  String? species, @JsonKey(name: PlantKey.waterFrequencyDays)  int waterFrequencyDays, @JsonKey(name: PlantKey.lastWatered)@ServerTimestampConverter()  DateTime lastWatered, @JsonKey(name: PlantKey.imageUrl)  String? imageUrl, @JsonKey(name: PlantKey.thumbnailUrl)  String? thumbnailUrl, @JsonKey(name: PlantKey.imageName)  String? imageName, @JsonKey(name: PlantKey.aspectRatio)  double aspectRatio, @JsonKey(name: PlantKey.thumbnailStorageId)  String? thumbnailStorageId, @JsonKey(name: PlantKey.originalImageStorageId)  String? originalImageStorageId)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(includeToJson: false)  String? id, @JsonKey(name: PlantKey.userId)  UserId userId, @JsonKey(name: PlantKey.nickname)  String nickname, @JsonKey(name: PlantKey.species)  String? species, @JsonKey(name: PlantKey.waterFrequencyDays)  int waterFrequencyDays, @JsonKey(name: PlantKey.lastWatered)@ServerTimestampConverter()  DateTime lastWatered, @JsonKey(name: PlantKey.imageUrl)  String? imageUrl, @JsonKey(name: PlantKey.thumbnailUrl)  String? thumbnailUrl, @JsonKey(name: PlantKey.imageName)  String? imageName, @JsonKey(name: PlantKey.aspectRatio)  double aspectRatio, @JsonKey(name: PlantKey.thumbnailStorageId)  String? thumbnailStorageId, @JsonKey(name: PlantKey.originalImageStorageId)  String? originalImageStorageId, @JsonKey(name: PlantKey.description)  String? description, @JsonKey(name: PlantKey.sunlight)  List<String>? sunlight, @JsonKey(name: PlantKey.soil)  List<String>? soil)  $default,) {final _that = this;
 switch (_that) {
 case _Plant():
-return $default(_that.id,_that.userId,_that.nickname,_that.species,_that.waterFrequencyDays,_that.lastWatered,_that.imageUrl,_that.thumbnailUrl,_that.imageName,_that.aspectRatio,_that.thumbnailStorageId,_that.originalImageStorageId);case _:
+return $default(_that.id,_that.userId,_that.nickname,_that.species,_that.waterFrequencyDays,_that.lastWatered,_that.imageUrl,_that.thumbnailUrl,_that.imageName,_that.aspectRatio,_that.thumbnailStorageId,_that.originalImageStorageId,_that.description,_that.sunlight,_that.soil);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -205,10 +208,10 @@ return $default(_that.id,_that.userId,_that.nickname,_that.species,_that.waterFr
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(includeToJson: false)  String? id, @JsonKey(name: PlantKey.userId)  UserId userId, @JsonKey(name: PlantKey.nickname)  String nickname, @JsonKey(name: PlantKey.species)  String? species, @JsonKey(name: PlantKey.waterFrequencyDays)  int waterFrequencyDays, @JsonKey(name: PlantKey.lastWatered)@ServerTimestampConverter()  DateTime lastWatered, @JsonKey(name: PlantKey.imageUrl)  String? imageUrl, @JsonKey(name: PlantKey.thumbnailUrl)  String? thumbnailUrl, @JsonKey(name: PlantKey.imageName)  String? imageName, @JsonKey(name: PlantKey.aspectRatio)  double aspectRatio, @JsonKey(name: PlantKey.thumbnailStorageId)  String? thumbnailStorageId, @JsonKey(name: PlantKey.originalImageStorageId)  String? originalImageStorageId)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(includeToJson: false)  String? id, @JsonKey(name: PlantKey.userId)  UserId userId, @JsonKey(name: PlantKey.nickname)  String nickname, @JsonKey(name: PlantKey.species)  String? species, @JsonKey(name: PlantKey.waterFrequencyDays)  int waterFrequencyDays, @JsonKey(name: PlantKey.lastWatered)@ServerTimestampConverter()  DateTime lastWatered, @JsonKey(name: PlantKey.imageUrl)  String? imageUrl, @JsonKey(name: PlantKey.thumbnailUrl)  String? thumbnailUrl, @JsonKey(name: PlantKey.imageName)  String? imageName, @JsonKey(name: PlantKey.aspectRatio)  double aspectRatio, @JsonKey(name: PlantKey.thumbnailStorageId)  String? thumbnailStorageId, @JsonKey(name: PlantKey.originalImageStorageId)  String? originalImageStorageId, @JsonKey(name: PlantKey.description)  String? description, @JsonKey(name: PlantKey.sunlight)  List<String>? sunlight, @JsonKey(name: PlantKey.soil)  List<String>? soil)?  $default,) {final _that = this;
 switch (_that) {
 case _Plant() when $default != null:
-return $default(_that.id,_that.userId,_that.nickname,_that.species,_that.waterFrequencyDays,_that.lastWatered,_that.imageUrl,_that.thumbnailUrl,_that.imageName,_that.aspectRatio,_that.thumbnailStorageId,_that.originalImageStorageId);case _:
+return $default(_that.id,_that.userId,_that.nickname,_that.species,_that.waterFrequencyDays,_that.lastWatered,_that.imageUrl,_that.thumbnailUrl,_that.imageName,_that.aspectRatio,_that.thumbnailStorageId,_that.originalImageStorageId,_that.description,_that.sunlight,_that.soil);case _:
   return null;
 
 }
@@ -220,7 +223,7 @@ return $default(_that.id,_that.userId,_that.nickname,_that.species,_that.waterFr
 @JsonSerializable()
 
 class _Plant implements Plant {
-  const _Plant({@JsonKey(includeToJson: false) this.id, @JsonKey(name: PlantKey.userId) required this.userId, @JsonKey(name: PlantKey.nickname) required this.nickname, @JsonKey(name: PlantKey.species) this.species, @JsonKey(name: PlantKey.waterFrequencyDays) required this.waterFrequencyDays, @JsonKey(name: PlantKey.lastWatered)@ServerTimestampConverter() required this.lastWatered, @JsonKey(name: PlantKey.imageUrl) this.imageUrl, @JsonKey(name: PlantKey.thumbnailUrl) this.thumbnailUrl, @JsonKey(name: PlantKey.imageName) this.imageName, @JsonKey(name: PlantKey.aspectRatio) this.aspectRatio = 1.0, @JsonKey(name: PlantKey.thumbnailStorageId) this.thumbnailStorageId, @JsonKey(name: PlantKey.originalImageStorageId) this.originalImageStorageId});
+  const _Plant({@JsonKey(includeToJson: false) this.id, @JsonKey(name: PlantKey.userId) required this.userId, @JsonKey(name: PlantKey.nickname) required this.nickname, @JsonKey(name: PlantKey.species) this.species, @JsonKey(name: PlantKey.waterFrequencyDays) required this.waterFrequencyDays, @JsonKey(name: PlantKey.lastWatered)@ServerTimestampConverter() required this.lastWatered, @JsonKey(name: PlantKey.imageUrl) this.imageUrl, @JsonKey(name: PlantKey.thumbnailUrl) this.thumbnailUrl, @JsonKey(name: PlantKey.imageName) this.imageName, @JsonKey(name: PlantKey.aspectRatio) this.aspectRatio = 1.0, @JsonKey(name: PlantKey.thumbnailStorageId) this.thumbnailStorageId, @JsonKey(name: PlantKey.originalImageStorageId) this.originalImageStorageId, @JsonKey(name: PlantKey.description) this.description, @JsonKey(name: PlantKey.sunlight) final  List<String>? sunlight, @JsonKey(name: PlantKey.soil) final  List<String>? soil}): _sunlight = sunlight,_soil = soil;
   factory _Plant.fromJson(Map<String, dynamic> json) => _$PlantFromJson(json);
 
 @override@JsonKey(includeToJson: false) final  String? id;
@@ -235,6 +238,25 @@ class _Plant implements Plant {
 @override@JsonKey(name: PlantKey.aspectRatio) final  double aspectRatio;
 @override@JsonKey(name: PlantKey.thumbnailStorageId) final  String? thumbnailStorageId;
 @override@JsonKey(name: PlantKey.originalImageStorageId) final  String? originalImageStorageId;
+@override@JsonKey(name: PlantKey.description) final  String? description;
+ final  List<String>? _sunlight;
+@override@JsonKey(name: PlantKey.sunlight) List<String>? get sunlight {
+  final value = _sunlight;
+  if (value == null) return null;
+  if (_sunlight is EqualUnmodifiableListView) return _sunlight;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(value);
+}
+
+ final  List<String>? _soil;
+@override@JsonKey(name: PlantKey.soil) List<String>? get soil {
+  final value = _soil;
+  if (value == null) return null;
+  if (_soil is EqualUnmodifiableListView) return _soil;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(value);
+}
+
 
 /// Create a copy of Plant
 /// with the given fields replaced by the non-null parameter values.
@@ -249,16 +271,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Plant&&(identical(other.id, id) || other.id == id)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.nickname, nickname) || other.nickname == nickname)&&(identical(other.species, species) || other.species == species)&&(identical(other.waterFrequencyDays, waterFrequencyDays) || other.waterFrequencyDays == waterFrequencyDays)&&(identical(other.lastWatered, lastWatered) || other.lastWatered == lastWatered)&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl)&&(identical(other.thumbnailUrl, thumbnailUrl) || other.thumbnailUrl == thumbnailUrl)&&(identical(other.imageName, imageName) || other.imageName == imageName)&&(identical(other.aspectRatio, aspectRatio) || other.aspectRatio == aspectRatio)&&(identical(other.thumbnailStorageId, thumbnailStorageId) || other.thumbnailStorageId == thumbnailStorageId)&&(identical(other.originalImageStorageId, originalImageStorageId) || other.originalImageStorageId == originalImageStorageId));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Plant&&(identical(other.id, id) || other.id == id)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.nickname, nickname) || other.nickname == nickname)&&(identical(other.species, species) || other.species == species)&&(identical(other.waterFrequencyDays, waterFrequencyDays) || other.waterFrequencyDays == waterFrequencyDays)&&(identical(other.lastWatered, lastWatered) || other.lastWatered == lastWatered)&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl)&&(identical(other.thumbnailUrl, thumbnailUrl) || other.thumbnailUrl == thumbnailUrl)&&(identical(other.imageName, imageName) || other.imageName == imageName)&&(identical(other.aspectRatio, aspectRatio) || other.aspectRatio == aspectRatio)&&(identical(other.thumbnailStorageId, thumbnailStorageId) || other.thumbnailStorageId == thumbnailStorageId)&&(identical(other.originalImageStorageId, originalImageStorageId) || other.originalImageStorageId == originalImageStorageId)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other._sunlight, _sunlight)&&const DeepCollectionEquality().equals(other._soil, _soil));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,userId,nickname,species,waterFrequencyDays,lastWatered,imageUrl,thumbnailUrl,imageName,aspectRatio,thumbnailStorageId,originalImageStorageId);
+int get hashCode => Object.hash(runtimeType,id,userId,nickname,species,waterFrequencyDays,lastWatered,imageUrl,thumbnailUrl,imageName,aspectRatio,thumbnailStorageId,originalImageStorageId,description,const DeepCollectionEquality().hash(_sunlight),const DeepCollectionEquality().hash(_soil));
 
 @override
 String toString() {
-  return 'Plant(id: $id, userId: $userId, nickname: $nickname, species: $species, waterFrequencyDays: $waterFrequencyDays, lastWatered: $lastWatered, imageUrl: $imageUrl, thumbnailUrl: $thumbnailUrl, imageName: $imageName, aspectRatio: $aspectRatio, thumbnailStorageId: $thumbnailStorageId, originalImageStorageId: $originalImageStorageId)';
+  return 'Plant(id: $id, userId: $userId, nickname: $nickname, species: $species, waterFrequencyDays: $waterFrequencyDays, lastWatered: $lastWatered, imageUrl: $imageUrl, thumbnailUrl: $thumbnailUrl, imageName: $imageName, aspectRatio: $aspectRatio, thumbnailStorageId: $thumbnailStorageId, originalImageStorageId: $originalImageStorageId, description: $description, sunlight: $sunlight, soil: $soil)';
 }
 
 
@@ -269,7 +291,7 @@ abstract mixin class _$PlantCopyWith<$Res> implements $PlantCopyWith<$Res> {
   factory _$PlantCopyWith(_Plant value, $Res Function(_Plant) _then) = __$PlantCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(includeToJson: false) String? id,@JsonKey(name: PlantKey.userId) UserId userId,@JsonKey(name: PlantKey.nickname) String nickname,@JsonKey(name: PlantKey.species) String? species,@JsonKey(name: PlantKey.waterFrequencyDays) int waterFrequencyDays,@JsonKey(name: PlantKey.lastWatered)@ServerTimestampConverter() DateTime lastWatered,@JsonKey(name: PlantKey.imageUrl) String? imageUrl,@JsonKey(name: PlantKey.thumbnailUrl) String? thumbnailUrl,@JsonKey(name: PlantKey.imageName) String? imageName,@JsonKey(name: PlantKey.aspectRatio) double aspectRatio,@JsonKey(name: PlantKey.thumbnailStorageId) String? thumbnailStorageId,@JsonKey(name: PlantKey.originalImageStorageId) String? originalImageStorageId
+@JsonKey(includeToJson: false) String? id,@JsonKey(name: PlantKey.userId) UserId userId,@JsonKey(name: PlantKey.nickname) String nickname,@JsonKey(name: PlantKey.species) String? species,@JsonKey(name: PlantKey.waterFrequencyDays) int waterFrequencyDays,@JsonKey(name: PlantKey.lastWatered)@ServerTimestampConverter() DateTime lastWatered,@JsonKey(name: PlantKey.imageUrl) String? imageUrl,@JsonKey(name: PlantKey.thumbnailUrl) String? thumbnailUrl,@JsonKey(name: PlantKey.imageName) String? imageName,@JsonKey(name: PlantKey.aspectRatio) double aspectRatio,@JsonKey(name: PlantKey.thumbnailStorageId) String? thumbnailStorageId,@JsonKey(name: PlantKey.originalImageStorageId) String? originalImageStorageId,@JsonKey(name: PlantKey.description) String? description,@JsonKey(name: PlantKey.sunlight) List<String>? sunlight,@JsonKey(name: PlantKey.soil) List<String>? soil
 });
 
 
@@ -286,7 +308,7 @@ class __$PlantCopyWithImpl<$Res>
 
 /// Create a copy of Plant
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? userId = null,Object? nickname = null,Object? species = freezed,Object? waterFrequencyDays = null,Object? lastWatered = null,Object? imageUrl = freezed,Object? thumbnailUrl = freezed,Object? imageName = freezed,Object? aspectRatio = null,Object? thumbnailStorageId = freezed,Object? originalImageStorageId = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? userId = null,Object? nickname = null,Object? species = freezed,Object? waterFrequencyDays = null,Object? lastWatered = null,Object? imageUrl = freezed,Object? thumbnailUrl = freezed,Object? imageName = freezed,Object? aspectRatio = null,Object? thumbnailStorageId = freezed,Object? originalImageStorageId = freezed,Object? description = freezed,Object? sunlight = freezed,Object? soil = freezed,}) {
   return _then(_Plant(
 id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String?,userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
@@ -300,7 +322,10 @@ as String?,imageName: freezed == imageName ? _self.imageName : imageName // igno
 as String?,aspectRatio: null == aspectRatio ? _self.aspectRatio : aspectRatio // ignore: cast_nullable_to_non_nullable
 as double,thumbnailStorageId: freezed == thumbnailStorageId ? _self.thumbnailStorageId : thumbnailStorageId // ignore: cast_nullable_to_non_nullable
 as String?,originalImageStorageId: freezed == originalImageStorageId ? _self.originalImageStorageId : originalImageStorageId // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String?,sunlight: freezed == sunlight ? _self._sunlight : sunlight // ignore: cast_nullable_to_non_nullable
+as List<String>?,soil: freezed == soil ? _self._soil : soil // ignore: cast_nullable_to_non_nullable
+as List<String>?,
   ));
 }
 
