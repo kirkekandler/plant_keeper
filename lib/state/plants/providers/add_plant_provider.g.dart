@@ -40,7 +40,7 @@ final class AddPlantProvider extends $NotifierProvider<AddPlant, IsLoading> {
   }
 }
 
-String _$addPlantHash() => r'b40a2801ed3eb210a37fb4741ebdb157ee33aa03';
+String _$addPlantHash() => r'8d8ae277e7e3ddbbfd0ec22bb94e908d6c2ea221';
 
 abstract class _$AddPlant extends $Notifier<IsLoading> {
   IsLoading build();

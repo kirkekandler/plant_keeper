@@ -46,4 +46,4 @@ final class UserPlantsProvider
   }
 }
 
-String _$userPlantsHash() => r'f64779ea50c68b9a34b79d591ae794bf35baed70';
+String _$userPlantsHash() => r'28e742a9c26d5b63693dcd1992f9950f31ef73ae';

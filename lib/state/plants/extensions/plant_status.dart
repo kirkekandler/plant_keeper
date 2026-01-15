@@ -16,4 +16,18 @@ extension PlantStatus on Plant {
 
     return difference.inDays;
   }
+
+  double get hydrationLevel {
+    final now = DateTime.now();
+    final nextWatering = lastWatered.add(Duration(days: waterFrequencyDays));
+
+    final totalHours = Duration(days: waterFrequencyDays).inHours;
+    if (totalHours == 0) return 0.0;
+
+    final hoursLeft = nextWatering.difference(now).inHours;
+
+    double level = hoursLeft / totalHours;
+
+    return level.clamp(0.0, 1.0);
+  }
 }

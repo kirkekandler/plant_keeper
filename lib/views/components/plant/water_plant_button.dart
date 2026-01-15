@@ -1,0 +1,33 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:plant_keeper/state/plants/providers/water_plant_provider.dart';
+
+class WaterPlantButton extends ConsumerWidget {
+  final String plantId;
+  const WaterPlantButton({super.key, required this.plantId});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+
+    return SizedBox(
+      width: double.infinity,
+      height: 56,
+      child: ElevatedButton.icon(
+
+        icon: const Icon(Icons.water_drop, color: Colors.white),
+
+        label: Text("Water Now", style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold),
+        ),
+
+        onPressed: () async {
+          final success = await ref.read(waterPlantProvider.notifier).waterPlant(plantId);
+
+          if (success && context.mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Plant watered! 💧")));
+          }
+        },
+      ),
+    );
+  }
+}

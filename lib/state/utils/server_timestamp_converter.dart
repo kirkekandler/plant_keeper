@@ -1,22 +1,22 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-class ServerTimestampConverter implements JsonConverter<DateTime?, Object?> {
+class ServerTimestampConverter implements JsonConverter<DateTime, Object> {
   const ServerTimestampConverter();
 
   @override
-  DateTime? fromJson(Object? timestamp) {
-    if (timestamp is Timestamp) {
-      return timestamp.toDate();
-    } else {
+  DateTime fromJson(Object json) {
+    if (json is Timestamp) {
+      return json.toDate();
+    } else if (json is String) {
+    return DateTime.parse(json);
+  } else {
       return DateTime.fromMillisecondsSinceEpoch(0);
     }
   }
 
   @override
-  Object? toJson(Object? fieldValue) {
-    if (fieldValue == null) return FieldValue.serverTimestamp();
-    if (fieldValue is DateTime) return Timestamp.fromDate(fieldValue);
-    return fieldValue;
+  Object toJson(DateTime date) {
+    return Timestamp.fromDate(date);
   }
 }

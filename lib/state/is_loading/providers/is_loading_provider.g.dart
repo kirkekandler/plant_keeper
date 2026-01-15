@@ -47,4 +47,4 @@ final class IsLoadingProvider extends $FunctionalProvider<bool, bool, bool>
   }
 }
 
-String _$isLoadingHash() => r'82fe5f0a9dd5994c653775ff28dabd944b944b7b';
+String _$isLoadingHash() => r'405afda6aa84e9eb5105fe569b33bc0338b7fb82';
