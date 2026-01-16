@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:plant_keeper/state/auth/providers/user_id_provider.dart';
 import '../../../state/plants/providers/plant_api_service_provider.dart';
 import '../../components/search/search_empty_state_view.dart';
-import '../../components/search/search_header_view.dart';
+import '../../components/search/search_bar_view.dart';
 import '../../components/search/search_result_tile_view.dart';
 
 class SearchView extends ConsumerStatefulWidget {
@@ -63,16 +63,35 @@ class _SearchPlantViewState extends ConsumerState<SearchView> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
+      appBar: AppBar(
+        title: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: const Text(
+            "Search Plants",
+            style: TextStyle(
+              fontSize: 26,
+              fontWeight: FontWeight.w700,
+              color: Colors.white,
+            ),
+          ),
+        ),
+        centerTitle: false,
+        elevation: 4,
+        backgroundColor: const Color(0xFF7CA982),
+      ),
       body: SafeArea(
+        top: false,
         child: Padding(
           padding: const EdgeInsets.all(20.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SearchHeaderView(
+              SearchBarView(
                 controller: _searchController,
                 onSearch: _performSearch,
               ),
+
+              const SizedBox(height: 12),
 
               Expanded(
                 child: _searchContent(),

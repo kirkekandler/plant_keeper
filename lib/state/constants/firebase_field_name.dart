@@ -6,6 +6,7 @@ class FirebaseFieldName {
   static const displayName = 'display_name';
   static const email = 'email';
   static const lastWatered = 'last_watered';
+  static const fcmToken = 'fcm_token';
 
   const FirebaseFieldName._();
 }

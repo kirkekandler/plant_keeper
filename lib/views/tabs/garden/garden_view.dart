@@ -2,9 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../state/plants/providers/user_plants_provider.dart';
-import '../../add_plant/add_plant_view.dart';
 import '../../components/plant/plant_card_view.dart';
-import '../../constants/app_colors.dart';
 
 class GardenView extends ConsumerWidget {
   const GardenView({super.key});
@@ -14,66 +12,78 @@ class GardenView extends ConsumerWidget {
     final plants = ref.watch(userPlantsProvider);
 
     return Scaffold(
-      backgroundColor: Color(0xFFF9F9F9),
+      backgroundColor: const Color(0xFFF5F6F8),
       appBar: AppBar(
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'My Garden',
-              style: TextStyle(
-                fontWeight: FontWeight.bold,
-                color: Colors.black,
-                fontSize: 26
-              ),
+        title: Padding(
+          padding: const EdgeInsets.only(left: 8.0),
+          child: Text(
+            "My Garden",
+            style: const TextStyle(
+              fontSize: 26,
+              fontWeight: FontWeight.w700,
+              color: Colors.white,
             ),
-            Text(
-              'Keep your plants alive 🌱',
-              style: TextStyle(fontSize: 15, color: Color(0xFF707070)),
-            ),
-          ],
+          ),
         ),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        actions: [
-          Icon(Icons.wb_sunny_outlined, color: Colors.black),
-          SizedBox(width: 16),
+        centerTitle: false,
+        elevation: 4,
+        backgroundColor: const Color(0xFF7CA982),
+        actions: const [
+          Padding(
+            padding: EdgeInsets.only(right: 12.0),
+            child: Icon(Icons.wb_sunny_outlined, color: Colors.white),
+          ),
         ],
       ),
-      body: plants.when(
-        data: (plants) {
-          if (plants.isEmpty) {
-            return const Center(
-              child: Text("No plants yet. Add one! 🌿"),
-            );
-          }
-          return GridView.builder(
-            padding: const EdgeInsets.all(16.0),
-            itemCount: plants.length,
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              childAspectRatio: 0.75,
-              crossAxisSpacing: 16,
-              mainAxisSpacing: 16,
+      body: Column(
+        children: [
+          Expanded(
+            child: Container(
+              decoration: const BoxDecoration(
+                color: Colors.white,
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black12,
+                    blurRadius: 6,
+                    offset: Offset(0, -2),
+                  ),
+                ],
+              ),
+              child: plants.when(
+                data: (data) {
+                  if (data.isEmpty) {
+                    return const Center(child: Text("No plants yet."));
+                  }
+                  return GridView.builder(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 20,
+                      vertical: 18,
+                    ),
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 2,
+                          childAspectRatio: 0.75,
+                          crossAxisSpacing: 16,
+                          mainAxisSpacing: 16,
+                        ),
+                    itemCount: data.length,
+                    itemBuilder: (context, index) =>
+                        PlantCardView(plant: data.elementAt(index)),
+                  );
+                },
+                error: (e, s) => Center(child: Text("Error: $e")),
+                loading: () => const Center(
+                  child: CircularProgressIndicator(color: Color(0xFF7CA982)),
+                ),
+              ),
             ),
-            itemBuilder: (context, index) {
-              final plant = plants.elementAt(index);
-              return PlantCardView(plant: plant);
-            },
-          );
-        },
-        error: (err, stack) => Center(child: Text("Error: $err")),
-        loading: () => const Center(child: CircularProgressIndicator()),
+          ),
+        ],
       ),
       floatingActionButton: FloatingActionButton(
-        backgroundColor: AppColors.secondaryColor,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(50),
-        ),
-        child: Icon(Icons.add, color: Colors.white),
-        onPressed: () {
-          context.push('/add-plant');
-        },
+        backgroundColor: const Color(0xFF7CA982),
+        child: const Icon(Icons.add, color: Colors.white),
+        onPressed: () => context.push('/add-plant'),
       ),
     );
   }

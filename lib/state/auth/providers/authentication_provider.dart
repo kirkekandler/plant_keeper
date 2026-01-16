@@ -1,3 +1,4 @@
+import 'package:plant_keeper/service/push_notification/push_notification_service.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../user_info/backend/user_info_storage.dart';
 import '../backend/authenticator.dart';
@@ -31,6 +32,15 @@ class Authentication extends _$Authentication {
       email,
       password,
     );
+
+    final userId = _authenticator.userId;
+
+    String? token = await PushNotificationService().getFcmToken();
+
+    if (userId != null && token != null) {
+      saveUserInfo(userId: userId, fcmToken: token);
+    }
+
     state = AuthState(
       result: result,
       isLoading: false,
@@ -58,8 +68,10 @@ class Authentication extends _$Authentication {
 
     final userId = _authenticator.userId;
 
+    String? token = await PushNotificationService().getFcmToken();
+
     if (result == AuthResult.success && userId != null) {
-      saveUserInfo(userId, email, name);
+      saveUserInfo(userId: userId, email: email, name: name, fcmToken: token);
     }
 
     state = AuthState(
@@ -70,11 +82,12 @@ class Authentication extends _$Authentication {
   }
 
 
-  Future<void> saveUserInfo(String userId, String email, String name) {
-    return _userInfoStorage.saveUserInfo(
+  Future<void> saveUserInfo({required String userId, String? email, String? name, String? fcmToken}) {
+    return _userInfoStorage.saveOrUpdateUserInfo(
       userId: userId,
       displayName: name,
       email: email,
+      fcmToken: fcmToken
     );
   }
 
