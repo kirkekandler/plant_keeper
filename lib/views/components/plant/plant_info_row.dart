@@ -11,32 +11,76 @@ class PlantStatsRow extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceAround,
       children: [
-        _buildInfoCard(
-          icon: Icons.water_drop,
-          label: "Frequency",
-          value: "Every ${plant.waterFrequencyDays} days",
+        Expanded(
+          child: _infoCard(
+            icon: Icons.water_drop,
+            label: "Frequency",
+            value: "Every ${plant.waterFrequencyDays} days",
+            color: const Color(0xFF2D75FF),
+          ),
         ),
-        // Siia lisa hiljem tingimuslikult Light ja Temp, kui API on olemas
+        if (plant.sunlight != null && plant.sunlight!.isNotEmpty) ...[
+          const SizedBox(width: 12),
+          Expanded(
+            child: _infoCard(
+              icon: Icons.wb_sunny_rounded,
+              label: "Sunlight",
+              value: _formatListValue(plant.sunlight!),
+              color: Colors.orange,
+            ),
+          ),
+        ],
+        if (plant.hardinessZone != null) ...[
+          const SizedBox(width: 12),
+          Expanded(
+            child: _infoCard(
+              icon: Icons.thermostat,
+              label: "Hardiness",
+              value: "Zone ${plant.hardinessZone}",
+              color: Colors.redAccent,
+            ),
+          ),
+        ],
       ],
     );
   }
 
-  Widget _buildInfoCard({required IconData icon, required String label, required String value}) {
+  Widget _infoCard({
+    required IconData icon,
+    required String label,
+    required String value,
+    required Color color
+  }) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 12),
       decoration: BoxDecoration(
-        color: Colors.orange.withValues(alpha: 0.05),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.orange.withValues(alpha: 0.1)),
+        color: color.withValues(alpha: 0.05),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: color.withValues(alpha: 0.2)),
       ),
       child: Column(
         children: [
-          Icon(icon, color: Colors.orange, size: 28),
+          Icon(icon, color: color, size: 28),
           const SizedBox(height: 8),
-          Text(value, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+          Text(
+            value,
+            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+            textAlign: TextAlign.center,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
           Text(label, style: TextStyle(color: Colors.grey[600], fontSize: 12)),
         ],
       ),
     );
+  }
+
+  String _formatListValue(List<String> values) {
+    if (values.isEmpty) return "-";
+    String first = values.first;
+    if (first.length > 1) {
+      return "${first[0].toUpperCase()}${first.substring(1)}";
+    }
+    return first;
   }
 }

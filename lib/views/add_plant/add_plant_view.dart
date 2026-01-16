@@ -9,6 +9,7 @@ import '../../state/plants/models/plant.dart';
 
 class AddPlantView extends ConsumerWidget {
   final Plant? initialPlant;
+
   const AddPlantView({super.key, this.initialPlant});
 
   @override
@@ -25,31 +26,39 @@ class AddPlantView extends ConsumerWidget {
         child: PlantFormView(
           initialPlant: initialPlant,
           buttonLabel: "Save Plant",
-          onSave: ({required nickname, required species, required frequency, required lastWatered, imageFile}) async {
+          onSave:
+              ({
+                required nickname,
+                required species,
+                required frequency,
+                required lastWatered,
+                imageFile,
+              }) async {
+                final userId = ref.read(userIdProvider);
+                if (userId == null) return;
 
-            final userId = ref.read(userIdProvider);
-            if (userId == null) return;
+                final success = await ref
+                    .read(addPlantProvider.notifier)
+                    .savePlant(
+                      userId: userId,
+                      nickname: nickname,
+                      species: species,
+                      frequency: frequency,
+                      lastWatered: lastWatered,
+                      imageFile: imageFile,
 
-            final success = await ref.read(addPlantProvider.notifier).savePlant(
-              userId: userId,
-              nickname: nickname,
-              species: species,
-              frequency: frequency,
-              lastWatered: lastWatered,
-              imageFile: imageFile,
+                      apiImageUrl: initialPlant?.imageUrl,
+                      apiThumbnailUrl: initialPlant?.thumbnailUrl,
 
-              apiImageUrl: initialPlant?.imageUrl,
-              apiThumbnailUrl: initialPlant?.thumbnailUrl,
+                      careGuides: initialPlant?.careGuides,
+                      sunlight: initialPlant?.sunlight,
+                      hardinessZone: initialPlant?.hardinessZone,
+                    );
 
-              description: initialPlant?.description,
-              sunlight: initialPlant?.sunlight,
-              soil: initialPlant?.soil
-            );
-
-            if (success && context.mounted) {
-              context.pop();
-            }
-          },
+                if (success && context.mounted) {
+                  context.pop();
+                }
+              },
         ),
       ),
     );

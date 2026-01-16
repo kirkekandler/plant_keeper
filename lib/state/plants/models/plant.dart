@@ -23,9 +23,9 @@ abstract class Plant with _$Plant {
     @Default(1.0) double aspectRatio,
     @JsonKey(name: PlantKey.thumbnailStorageId) String? thumbnailStorageId,
     @JsonKey(name: PlantKey.originalImageStorageId) String? originalImageStorageId,
-    @JsonKey(name: PlantKey.description) String? description,
+    @JsonKey(name: PlantKey.careGuides) Map<String, String>? careGuides,
     @JsonKey(name: PlantKey.sunlight) List<String>? sunlight,
-    @JsonKey(name: PlantKey.soil) List<String>? soil,
+    @JsonKey(name: PlantKey.hardinessZone) String? hardinessZone,
   }) = _Plant;
 
   factory Plant.fromJson(Map<String, dynamic> json) => _$PlantFromJson(json);

@@ -1,5 +1,5 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:plant_keeper/views/components/plant/plant_care_instructions_view.dart';
 import 'package:plant_keeper/views/components/plant/plant_detail_header_view.dart';
 import 'package:plant_keeper/views/components/plant/plant_info_row.dart';
 import 'package:plant_keeper/views/components/plant/water_plant_button.dart';
@@ -43,23 +43,12 @@ class PlantDetailBodyView extends StatelessWidget {
                       ),
 
                     const SizedBox(height: 24),
-
                     HydrationSection(plant: plant),
-
                     const SizedBox(height: 32),
-
                     PlantStatsRow(plant: plant),
-
                     const SizedBox(height: 32),
 
-                    _sectionTitle("Care Instructions"),
-                    const SizedBox(height: 8),
-                    Text(
-                      plant.species != null
-                          ? "Keep track of hydration. Ensure consistent watering based on the frequency."
-                          : "No specific instructions. Keep soil moist.",
-                      style: TextStyle(color: Colors.grey[600], height: 1.5),
-                    ),
+                    PlantCareInstructionsView(plant: plant),
 
                     const SizedBox(height: 32),
 

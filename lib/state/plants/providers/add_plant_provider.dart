@@ -31,9 +31,9 @@ class AddPlant extends _$AddPlant {
     String? apiImageUrl,
     String? apiThumbnailUrl,
 
-    String? description,
+    Map<String, String>? careGuides,
     List<String>? sunlight,
-    List<String>? soil,
+    String? hardinessZone,
 
   }) async {
     isLoading = true;
@@ -99,9 +99,9 @@ class AddPlant extends _$AddPlant {
         thumbnailStorageId: thumbnailRef,
         originalImageStorageId: imageRef,
 
-        description: description,
+        careGuides: careGuides,
         sunlight: sunlight,
-        soil: soil
+        hardinessZone: hardinessZone
       );
 
       await FirebaseFirestore.instance

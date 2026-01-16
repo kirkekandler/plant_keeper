@@ -52,14 +52,35 @@ class PlantApiService {
           }
         }
 
+        Map<String, String> careGuides = {};
+
+        if (jsonMap['care_guides'] != null) {
+          final guideUrlString = jsonMap['care_guides'] as String;
+          if (guideUrlString.startsWith('http')) {
+            careGuides = await _fetchCareGuides(guideUrlString);
+          }
+        }
+
         String? imageUrl;
         if (jsonMap['default_image'] != null) {
           imageUrl = jsonMap['default_image']['original_url'];
         }
 
-        final description = jsonMap['description'] as String?;
         final sunlight = (jsonMap['sunlight'] as List?)?.map((e) => e.toString()).toList();
-        final soil = (jsonMap['soil'] as List?)?.map((e) => e.toString()).toList();
+
+        String? hardinessString;
+        final hardinessData = jsonMap['hardiness'];
+
+        if (hardinessData != null && hardinessData is Map) {
+          final min = hardinessData['min'];
+          final max = hardinessData['max'];
+
+          if (min != null && max != null && min != max) {
+            hardinessString = "$min - $max";
+          } else if (min != null) {
+            hardinessString = "$min";
+          }
+        }
 
         return Plant(
           userId: userId,
@@ -69,15 +90,41 @@ class PlantApiService {
           lastWatered: DateTime.now(),
           imageUrl: imageUrl,
 
-          description: description,
+          careGuides: careGuides.isNotEmpty ? careGuides : null,
           sunlight: sunlight,
-          soil: soil,
+          hardinessZone: hardinessString,
         );
       }
     } catch (e) {
       print("Detail API Error: $e");
     }
     return null;
+  }
+
+  Future<Map<String, String>> _fetchCareGuides(String url) async {
+    try {
+      final response = await http.get(Uri.parse(url));
+
+      if (response.statusCode == 200) {
+        final data = json.decode(response.body);
+        final dataList = data['data'] as List;
+
+        if (dataList.isNotEmpty) {
+          final sections = dataList[0]['section'] as List;
+          final Map<String, String> result = {};
+
+          for (var section in sections) {
+            final type = section['type'].toString();
+            final desc = section['description'].toString();
+            result[type] = desc;
+          }
+          return result;
+        }
+      }
+    } catch (e) {
+      print("Care Guide Fetch Error: $e");
+    }
+    return {};
   }
 
   int _parseFrequency(String value) {
