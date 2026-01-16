@@ -4,6 +4,9 @@ import 'package:plant_keeper/state/constants/plant_constants.dart';
 import 'package:plant_keeper/state/plants/models/plant.dart';
 import 'package:plant_keeper/views/components/plant/date_selector_view.dart';
 import 'package:plant_keeper/views/components/plant/plant_image_picker_view.dart';
+import 'package:plant_keeper/views/constants/app_colors.dart';
+
+import '../../constants/numbers.dart';
 
 class PlantFormView extends StatefulWidget {
   final Plant? initialPlant;
@@ -40,7 +43,9 @@ class _PlantFormViewState extends State<PlantFormView> {
     super.initState();
     nicknameController = TextEditingController(text: widget.initialPlant?.nickname);
     speciesController = TextEditingController(text: widget.initialPlant?.species);
-    _frequency = widget.initialPlant?.waterFrequencyDays.toDouble() ?? PlantConstants.waterFrequencyDays.toDouble();
+    double rawFrequency = widget.initialPlant?.waterFrequencyDays.toDouble() ??
+        PlantConstants.waterFrequencyDays.toDouble();
+    _frequency = rawFrequency.clamp(Numbers.sliderMinValue, Numbers.sliderMaxValue);
     _lastWatered = widget.initialPlant?.lastWatered ?? DateTime.now();
 
     nicknameController.addListener(_updateButtonState);
@@ -62,71 +67,118 @@ class _PlantFormViewState extends State<PlantFormView> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        PlantImagePickerView(
-          selectedImageFile: _imageFile,
-          existingImageUrl: widget.initialPlant?.imageUrl,
-          onFileChanged: (file) => setState(() => _imageFile = file),
-        ),
-
-        const SizedBox(height: 30),
-
-        const Text("Plant Nickname"),
-        TextField(
-          controller: nicknameController,
-          decoration: const InputDecoration(hintText: "e.g. Monty"),
-        ),
-
-        const SizedBox(height: 20),
-        const Text("Species"),
-        TextField(
-          controller: speciesController,
-          decoration: const InputDecoration(hintText: "e.g. Monstera"),
-        ),
-
-        const SizedBox(height: 20),
-        DateSelectorView(
-          selectedDate: _lastWatered,
-          onDateChanged: (date) => setState(() => _lastWatered = date),
-        ),
-
-        const SizedBox(height: 20),
-        Text("Watering Frequency: ${_frequency.toInt()} days"),
-        Slider(
-          value: _frequency,
-          min: 1, max: 30, divisions: 29,
-          activeColor: const Color(0xFF7CA982),
-          onChanged: (val) => setState(() => _frequency = val),
-        ),
-
-        const Spacer(),
-
-        SizedBox(
-          width: double.infinity,
-          child: ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF7CA982),
-              padding: const EdgeInsets.symmetric(vertical: 16),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-            ),
-            onPressed: isButtonEnabled
-                ? () {
-              FocusManager.instance.primaryFocus?.unfocus();
-              widget.onSave(
-                nickname: nicknameController.text,
-                species: speciesController.text,
-                frequency: _frequency.toInt(),
-                lastWatered: _lastWatered,
-                imageFile: _imageFile,
-              );
-            }
-                : null,
-            child: Text(widget.buttonLabel),
+    return SingleChildScrollView(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          PlantImagePickerView(
+            selectedImageFile: _imageFile,
+            existingImageUrl: widget.initialPlant?.imageUrl,
+            onFileChanged: (file) => setState(() => _imageFile = file),
           ),
+      
+          const SizedBox(height: 30),
+
+          _buildLabel("Plant Nickname"),
+          _buildTextField(
+            controller: nicknameController,
+            hint: "e.g., Monty",
+          ),
+      
+          const SizedBox(height: 25),
+          _buildLabel("Species"),
+          _buildTextField(
+            controller: speciesController,
+            hint: "e.g., Monstera Deliciosa",
+          ),
+      
+          const SizedBox(height: 25),
+          _buildLabel("Last Watered"),
+          Container(
+            decoration: BoxDecoration(
+              border: Border.all(color: Colors.grey.shade300),
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: DateSelectorView(
+              selectedDate: _lastWatered,
+              onDateChanged: (date) => setState(() => _lastWatered = date),
+            ),
+          ),
+      
+          const SizedBox(height: 25),
+          Text("Watering Frequency: ${_frequency.toInt()} days"),
+          Slider(
+            value: _frequency,
+            min: Numbers.sliderMinValue, max: Numbers.sliderMaxValue, divisions: Numbers.sliderDivisions,
+            activeColor: const Color(0xFF7CA982),
+            onChanged: (val) => setState(() => _frequency = val),
+          ),
+
+          const SizedBox(height: 50),
+      
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFF7CA982),
+                padding: const EdgeInsets.symmetric(vertical: 16),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              ),
+              onPressed: isButtonEnabled
+                  ? () {
+                FocusManager.instance.primaryFocus?.unfocus();
+                widget.onSave(
+                  nickname: nicknameController.text,
+                  species: speciesController.text,
+                  frequency: _frequency.toInt(),
+                  lastWatered: _lastWatered,
+                  imageFile: _imageFile,
+                );
+              }
+                  : null,
+              child: Text(widget.buttonLabel, style: const TextStyle(color: Colors.white)),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildLabel(String text) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 4, bottom: 8),
+      child: Text(
+        text,
+        style: TextStyle(
+          fontSize: 14,
+          color: Colors.grey.shade700,
+          fontWeight: FontWeight.w500,
         ),
-      ],
+      ),
+    );
+  }
+
+  Widget _buildTextField({
+    required TextEditingController controller,
+    required String hint,
+  }) {
+    return TextField(
+      controller: controller,
+      decoration: InputDecoration(
+        hintText: hint,
+        hintStyle: TextStyle(color: Colors.grey.shade400),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(20),
+          borderSide: BorderSide(color: Colors.grey.shade300),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(20),
+          borderSide: BorderSide(color: AppColors.primaryColor, width: 1.5),
+        ),
+        filled: true,
+        fillColor: Colors.white,
+      ),
     );
   }
 }

@@ -69,7 +69,7 @@ class AddPlant extends _$AddPlant {
               thumbnailUint8List,
             );
 
-        finalImageUrl = SupabaseConstants.downloadUrl + thumbnailRef;
+        finalThumbnailUrl = SupabaseConstants.downloadUrl + thumbnailRef;
 
         imageRef = await Supabase.instance.client.storage
             .from(SupabaseConstants.users)
@@ -78,7 +78,7 @@ class AddPlant extends _$AddPlant {
               imageFile,
             );
 
-        finalThumbnailUrl = SupabaseConstants.downloadUrl + imageRef;
+        finalImageUrl = SupabaseConstants.downloadUrl + imageRef;
       }
 
       else if (apiImageUrl != null) {

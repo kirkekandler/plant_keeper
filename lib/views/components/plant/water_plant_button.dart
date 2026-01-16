@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:plant_keeper/state/plants/providers/water_plant_provider.dart';
 
 class WaterPlantButton extends ConsumerWidget {
@@ -14,6 +13,13 @@ class WaterPlantButton extends ConsumerWidget {
       width: double.infinity,
       height: 56,
       child: ElevatedButton.icon(
+
+        style: ElevatedButton.styleFrom(
+          backgroundColor: Colors.blue,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+        ),
 
         icon: const Icon(Icons.water_drop, color: Colors.white),
 

@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 import '../../../state/auth/models/auth_result.dart';
 import '../../../state/auth/providers/authentication_provider.dart';
 import '../../../state/auth/providers/is_logged_in_provider.dart';
+import '../../components/auth/label_view.dart';
+import '../../components/auth/text_field_view.dart';
 import '../../constants/app_colors.dart';
 import '../../constants/strings.dart';
 import '../validators/validators.dart';
@@ -68,66 +70,87 @@ class RegisterViewState extends ConsumerState<RegisterView> {
     });
 
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
-        title: const Text(Strings.appName),
+        backgroundColor: Colors.white,
+        elevation: 0,
+        iconTheme: const IconThemeData(color: Colors.black),
+        title: Text(
+          Strings.appName,
+          style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
+        ),
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: SingleChildScrollView(
-          child: Form(
-            key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                const SizedBox(height: 40),
-                // Header text
-                Text(
-                  Strings.signUp,
-                  style: Theme.of(context).textTheme.displaySmall,
-                ),
-                const DividerWithMargins(20),
-                TextFormField(
-                  controller: _nameController,
-                  decoration: const InputDecoration(
-                    labelText: 'Name',
-                    border: OutlineInputBorder(),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: SingleChildScrollView(
+            child: Form(
+              key: _formKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const SizedBox(height: 40),
+                  // Header text
+                  Text(
+                    Strings.signUp,
+                    style: Theme.of(context).textTheme.displaySmall,
                   ),
-                  validator: validateName,
-                ),
-                const SizedBox(height: 16),
-                // Email field
-                TextFormField(
-                  controller: _emailController,
-                  decoration: const InputDecoration(
-                    labelText: 'Email',
-                    border: OutlineInputBorder(),
+                  const DividerWithMargins(20),
+                  const LabelView(text: 'Name'),
+                  TextFieldView(
+                    controller: _nameController,
+                    hint: 'Enter your name',
+                    icon: Icons.lock_outline,
+                    obscureText: true,
+                    validator: validateName,
                   ),
-                  keyboardType: TextInputType.emailAddress,
-                  validator: validateEmail, //-> (String? value) => _validateEmail(value)
-                ),
-                const SizedBox(height: 16),
-                // Password field
-                TextFormField(
-                  controller: _passwordController,
-                  decoration: const InputDecoration(
-                    labelText: 'Password',
-                    border: OutlineInputBorder(),
+                  const SizedBox(height: 16),
+                  // Email field
+                  const LabelView(text: 'Email'),
+                  TextFieldView(
+                    controller: _emailController,
+                    hint: 'Enter your email',
+                    icon: Icons.email_outlined,
+                    validator: validateEmail,
+                    keyboardType: TextInputType.emailAddress,
                   ),
-                  obscureText: true,
-                  validator: validatePassword,
-                ),
-                const SizedBox(height: 16),
-                TextButton(
-                  style: TextButton.styleFrom(
-                    backgroundColor: AppColors.secondaryColor,
-                    foregroundColor: AppColors.loginButtonTextColor,
+                  const SizedBox(height: 16),
+                  // Password field
+                  const LabelView(text: 'Password'),
+                  TextFieldView(
+                    controller: _passwordController,
+                    hint: 'Enter your password',
+                    icon: Icons.lock_outline,
+                    obscureText: true,
+                    validator: validatePassword,
                   ),
-                  onPressed: () => _attemptRegister(),
-                  child: Text("Register", style: TextStyle(color: Colors.white)),
-                ),
-                const DividerWithMargins(20),
-                //const LoginViewSignupLinks(),
-              ],
+                  const SizedBox(height: 40),
+                  SizedBox(
+                    width: double.infinity,
+                    height: 55,
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.primaryColor,
+                        elevation: 0,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                      ),
+                      onPressed: _attemptRegister,
+                      child: const Text(
+                        "Register",
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const DividerWithMargins(20),
+                  //const LoginViewSignupLinks(),
+                ],
+              ),
             ),
           ),
         ),

@@ -24,23 +24,35 @@ class EditPlantView extends ConsumerWidget {
         child: PlantFormView(
           initialPlant: plant,
           buttonLabel: "Update Plant",
-          onSave: ({required nickname, required species, required frequency, required lastWatered, imageFile}) async {
+          onSave:
+              ({
+                required nickname,
+                required species,
+                required frequency,
+                required lastWatered,
+                imageFile,
+              }) async {
+                final success = await ref
+                    .read(editPlantProvider.notifier)
+                    .updatePlant(
+                      plantId: plant.id!,
+                      userId: plant.userId,
+                      nickname: nickname,
+                      species: species,
+                      frequency: frequency,
+                      lastWatered: lastWatered,
+                      newImageFile: imageFile,
+                      oldImageStorageId: plant.originalImageStorageId,
+                      oldThumbnailStorageId: plant.thumbnailStorageId,
+                    );
 
-            final success = await ref.read(editPlantProvider.notifier).updatePlant(
-              plantId: plant.id!,
-              userId: plant.userId,
-              nickname: nickname,
-              species: species,
-              frequency: frequency,
-              lastWatered: lastWatered,
-              newImageFile: imageFile,
-            );
-
-            if (success && context.mounted) {
-              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Plant updated! 🌱")));
-              context.pop();
-            }
-          },
+                if (success && context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text("Plant updated! 🌱")),
+                  );
+                  context.pop();
+                }
+              },
         ),
       ),
     );

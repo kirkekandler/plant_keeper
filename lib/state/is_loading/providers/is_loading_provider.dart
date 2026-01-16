@@ -1,4 +1,5 @@
 import 'package:plant_keeper/state/plants/providers/add_plant_provider.dart';
+import 'package:plant_keeper/state/plants/providers/delete_plant_provider.dart';
 import 'package:plant_keeper/state/plants/providers/edit_plant_provider.dart';
 import 'package:plant_keeper/state/plants/providers/water_plant_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -12,5 +13,10 @@ bool isLoading(Ref ref) {
   final isSavingPlant = ref.watch(addPlantProvider);
   final isWateringPlant = ref.watch(waterPlantProvider);
   final isUpdatingPlant = ref.watch(editPlantProvider);
-  return authProvider.isLoading || isSavingPlant || isWateringPlant || isUpdatingPlant;
+  final isDeletingPlant = ref.watch(deletePlantProvider);
+  return authProvider.isLoading ||
+      isSavingPlant ||
+      isWateringPlant ||
+      isUpdatingPlant ||
+      isDeletingPlant;
 }

@@ -41,32 +41,30 @@ class DateSelectorView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const Text("Last Watered"),
-        const SizedBox(height: 8),
-        GestureDetector(
-          onTap: () => _pickDate(context),
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
-            decoration: BoxDecoration(
-              border: Border.all(color: Colors.grey.shade400),
-              borderRadius: BorderRadius.circular(4),
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  DateFormatter.format(selectedDate),
-                  style: const TextStyle(fontSize: 16, color: Colors.black87),
-                ),
-                const Icon(Icons.calendar_today, size: 20, color: Colors.grey),
-              ],
-            ),
-          ),
+    return GestureDetector(
+      onTap: () => _pickDate(context),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          border: Border.all(color: Colors.grey.shade300),
+          borderRadius: BorderRadius.circular(20),
         ),
-      ],
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              DateFormatter.format(selectedDate),
+              style: const TextStyle(
+                fontSize: 16,
+                color: Colors.black87,
+                fontWeight: FontWeight.w400,
+              ),
+            ),
+            const Icon(Icons.calendar_today, size: 20, color: Colors.grey),
+          ],
+        ),
+      ),
     );
   }
 }

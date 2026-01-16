@@ -17,6 +17,8 @@ class Strings {
   static const search = 'Search';
   static const settings = 'Settings';
 
+  static const plant = 'plant';
+
 
   // Login and account-related messages
   static const logIntoYourAccount = 'Log into your account.';

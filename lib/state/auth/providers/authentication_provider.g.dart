@@ -41,7 +41,7 @@ final class AuthenticationProvider
   }
 }
 
-String _$authenticationHash() => r'271078ad07c6b25c285ce8d7dff21069c8bcdd00';
+String _$authenticationHash() => r'42e3de8c7ddeba4b63e7463904a5610a5a2fe583';
 
 abstract class _$Authentication extends $Notifier<AuthState> {
   AuthState build();

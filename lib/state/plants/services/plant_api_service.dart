@@ -46,11 +46,19 @@ class PlantApiService {
 
         int frequency = PlantConstants.waterFrequencyDays;
         if (jsonMap['watering_general_benchmark'] != null) {
-          final val = jsonMap['watering_general_benchmark']['value'];
+          final benchmark = jsonMap['watering_general_benchmark'];
+          final val = benchmark['value'];
+          final unit = benchmark['unit'];
           if (val != null) {
-            frequency = _parseFrequency(val.toString());
+            int parsedVal = _parseFrequency(val.toString());
+            if (unit != null && unit.toString().toLowerCase().contains('week')) {
+              parsedVal = parsedVal * 7;
+            }
+            frequency = parsedVal;
           }
         }
+
+        print("DEBUG: API Value: ${jsonMap['watering_general_benchmark']} -> Parsed: $frequency");
 
         Map<String, String> careGuides = {};
 
@@ -129,14 +137,26 @@ class PlantApiService {
 
   int _parseFrequency(String value) {
     try {
-      if (value.contains('-')) {
-        final parts = value.split('-');
-        final min = int.parse(parts[0].trim());
-        final max = int.parse(parts[1].trim());
+      final numbers = RegExp(r'\d+')
+          .allMatches(value)
+          .map((m) => int.parse(m.group(0)!))
+          .toList();
+
+      if (numbers.isEmpty) return PlantConstants.waterFrequencyDays;
+
+      if (numbers.length == 1) {
+        return numbers.first;
+      }
+
+      if (numbers.length >= 2) {
+        final min = numbers[0];
+        final max = numbers[1];
         return ((min + max) / 2).round();
       }
-      return int.parse(value);
+
+      return PlantConstants.waterFrequencyDays;
     } catch (e) {
+      print("Parsing Error ($value): $e");
       return PlantConstants.waterFrequencyDays;
     }
   }
