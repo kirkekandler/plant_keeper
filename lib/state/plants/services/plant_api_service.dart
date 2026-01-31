@@ -58,8 +58,6 @@ class PlantApiService {
           }
         }
 
-        print("DEBUG: API Value: ${jsonMap['watering_general_benchmark']} -> Parsed: $frequency");
-
         Map<String, String> careGuides = {};
 
         if (jsonMap['care_guides'] != null) {

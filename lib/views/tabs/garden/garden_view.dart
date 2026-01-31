@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../state/plants/providers/user_plants_provider.dart';
 import '../../components/plant/plant_card_view.dart';
+import '../../constants/strings.dart';
 
 class GardenView extends ConsumerWidget {
   const GardenView({super.key});
@@ -17,7 +18,7 @@ class GardenView extends ConsumerWidget {
         title: Padding(
           padding: const EdgeInsets.only(left: 8.0),
           child: Text(
-            "My Garden",
+            Strings.myGarden,
             style: const TextStyle(
               fontSize: 26,
               fontWeight: FontWeight.w700,
@@ -52,7 +53,7 @@ class GardenView extends ConsumerWidget {
               child: plants.when(
                 data: (data) {
                   if (data.isEmpty) {
-                    return const Center(child: Text("No plants yet."));
+                    return const Center(child: Text(Strings.noPlantsYet));
                   }
                   return GridView.builder(
                     padding: const EdgeInsets.symmetric(

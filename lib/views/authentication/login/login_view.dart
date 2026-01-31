@@ -52,7 +52,7 @@ class _LoginViewState extends ConsumerState<LoginView> {
       if (current.result == AuthResult.failure && !current.isLoading) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text("Wrong email or password!"),
+            content: Text(Strings.wrongEmailOrPassword),
             backgroundColor: Colors.red,
           ),
         );
@@ -99,20 +99,20 @@ class _LoginViewState extends ConsumerState<LoginView> {
                   ),
                   const SizedBox(height: 20),
                   // Email field
-                  const LabelView(text: 'Email'),
+                  const LabelView(text: Strings.email),
                   TextFieldView(
                     controller: _emailController,
-                    hint: 'Enter your email',
+                    hint: Strings.enterYourEmail,
                     icon: Icons.email_outlined,
                     validator: validateEmail,
                     keyboardType: TextInputType.emailAddress,
                   ),
                   const SizedBox(height: 16),
                   // Password field
-                  const LabelView(text: 'Password'),
+                  const LabelView(text: Strings.password),
                   TextFieldView(
                     controller: _passwordController,
-                    hint: 'Enter your password',
+                    hint: Strings.enterYourPassword,
                     icon: Icons.lock_outline,
                     obscureText: true,
                     validator: validatePassword,
@@ -133,7 +133,7 @@ class _LoginViewState extends ConsumerState<LoginView> {
                       child: authProvider.isLoading
                           ? const CircularProgressIndicator(color: Colors.white)
                           : const Text(
-                        "Login",
+                        Strings.logIn,
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 16,
@@ -147,11 +147,11 @@ class _LoginViewState extends ConsumerState<LoginView> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Text("Don't have an account? "),
+                        const Text(Strings.dontHaveAccount),
                         GestureDetector(
                           onTap: () => context.push("/register"),
                           child: Text(
-                            "Register",
+                            Strings.register,
                             style: TextStyle(
                               color: AppColors.primaryColor,
                               fontWeight: FontWeight.bold,

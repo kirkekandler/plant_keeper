@@ -6,6 +6,7 @@ import 'package:plant_keeper/state/plants/providers/add_plant_provider.dart';
 import 'package:plant_keeper/views/components/plant/plant_form_view.dart';
 import '../../state/auth/providers/user_id_provider.dart';
 import '../../state/plants/models/plant.dart';
+import '../constants/strings.dart';
 
 class AddPlantView extends ConsumerWidget {
   final Plant? initialPlant;
@@ -16,7 +17,7 @@ class AddPlantView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("Add New Plant", style: TextStyle(color: Colors.black)),
+        title: Text(Strings.addNewPlant, style: TextStyle(color: Colors.black)),
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: BackButton(color: Colors.black),
@@ -25,7 +26,7 @@ class AddPlantView extends ConsumerWidget {
         padding: const EdgeInsets.all(20.0),
         child: PlantFormView(
           initialPlant: initialPlant,
-          buttonLabel: "Save Plant",
+          buttonLabel: Strings.savePlant,
           onSave:
               ({
                 required nickname,

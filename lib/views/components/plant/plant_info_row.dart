@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:plant_keeper/state/plants/models/plant.dart';
 
+import '../../constants/strings.dart';
+
 class PlantStatsRow extends StatelessWidget {
   final Plant plant;
 
@@ -14,7 +16,7 @@ class PlantStatsRow extends StatelessWidget {
         Expanded(
           child: _infoCard(
             icon: Icons.water_drop,
-            label: "Frequency",
+            label: Strings.frequency,
             value: "Every ${plant.waterFrequencyDays} days",
             color: const Color(0xFF2D75FF),
           ),
@@ -24,7 +26,7 @@ class PlantStatsRow extends StatelessWidget {
           Expanded(
             child: _infoCard(
               icon: Icons.wb_sunny_rounded,
-              label: "Sunlight",
+              label: Strings.sunlight,
               value: _formatListValue(plant.sunlight!),
               color: Colors.orange,
             ),
@@ -35,7 +37,7 @@ class PlantStatsRow extends StatelessWidget {
           Expanded(
             child: _infoCard(
               icon: Icons.thermostat,
-              label: "Hardiness",
+              label: Strings.hardiness,
               value: "Zone ${plant.hardinessZone}",
               color: Colors.redAccent,
             ),

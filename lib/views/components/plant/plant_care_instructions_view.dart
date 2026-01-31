@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:plant_keeper/state/plants/models/plant.dart';
 
+import '../../constants/strings.dart';
+
 class PlantCareInstructionsView extends StatelessWidget {
   final Plant plant;
 
@@ -21,8 +23,8 @@ class PlantCareInstructionsView extends StatelessWidget {
     }
 
     return _buildSection(
-      title: "Care Instructions",
-      content: "No specific instructions available. Keep the soil moist and check your plant regularly.",
+      title: Strings.careInstructions,
+      content: Strings.noCareInstructionsAvailable,
     );
   }
 

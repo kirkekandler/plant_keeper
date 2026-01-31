@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:plant_keeper/state/plants/models/plant.dart';
 
 import '../../../state/plants/extensions/plant_status.dart';
+import '../../constants/strings.dart';
 
 class HydrationSection extends StatelessWidget {
   final Plant plant;
@@ -21,7 +22,7 @@ class HydrationSection extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              isThirsty ? "Thirsty!" : "Hydration Level",
+              isThirsty ? Strings.thirsty : Strings.hydrationLevel,
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 color: statusColor,
@@ -51,7 +52,7 @@ class HydrationSection extends StatelessWidget {
         const SizedBox(height: 8),
         Text(
           isThirsty
-              ? "Water immediately!"
+              ? Strings.waterImmediately
               : "Next watering in ${plant.daysUntilWatering} days",
           style: TextStyle(color: Colors.grey[600], fontSize: 13),
         ),

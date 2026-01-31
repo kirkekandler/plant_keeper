@@ -7,6 +7,7 @@ import 'package:plant_keeper/views/components/plant/plant_image_picker_view.dart
 import 'package:plant_keeper/views/constants/app_colors.dart';
 
 import '../../constants/numbers.dart';
+import '../../constants/strings.dart';
 
 class PlantFormView extends StatefulWidget {
   final Plant? initialPlant;
@@ -23,7 +24,7 @@ class PlantFormView extends StatefulWidget {
     super.key,
     this.initialPlant,
     required this.onSave,
-    this.buttonLabel = "Save Plant",
+    this.buttonLabel = Strings.savePlant,
   });
 
   @override
@@ -79,21 +80,21 @@ class _PlantFormViewState extends State<PlantFormView> {
       
           const SizedBox(height: 30),
 
-          _buildLabel("Plant Nickname"),
+          _buildLabel(Strings.plantNickname),
           _buildTextField(
             controller: nicknameController,
-            hint: "e.g., Monty",
+            hint: Strings.plantNicknameHint,
           ),
       
           const SizedBox(height: 25),
-          _buildLabel("Species"),
+          _buildLabel(Strings.plantSpecies),
           _buildTextField(
             controller: speciesController,
-            hint: "e.g., Monstera Deliciosa",
+            hint: Strings.plantSpeciesHint,
           ),
       
           const SizedBox(height: 25),
-          _buildLabel("Last Watered"),
+          _buildLabel(Strings.lastWatered),
           Container(
             decoration: BoxDecoration(
               border: Border.all(color: Colors.grey.shade300),

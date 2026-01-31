@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../constants/strings.dart';
+
 class SearchBarView extends StatelessWidget {
   final TextEditingController controller;
   final VoidCallback onSearch;
@@ -17,7 +19,7 @@ class SearchBarView extends StatelessWidget {
       onSubmitted: (_) => onSearch(),
       textInputAction: TextInputAction.search,
       decoration: InputDecoration(
-        hintText: "Search (e.g. Fern, Rose)",
+        hintText: Strings.searchHint,
         prefixIcon: const Icon(Icons.search, color: Colors.grey),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),

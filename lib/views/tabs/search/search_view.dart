@@ -6,6 +6,7 @@ import '../../../state/plants/providers/plant_api_service_provider.dart';
 import '../../components/search/search_empty_state_view.dart';
 import '../../components/search/search_bar_view.dart';
 import '../../components/search/search_result_tile_view.dart';
+import '../../constants/strings.dart';
 
 class SearchView extends ConsumerStatefulWidget {
   const SearchView({super.key});
@@ -67,7 +68,7 @@ class _SearchPlantViewState extends ConsumerState<SearchView> {
         title: Padding(
           padding: const EdgeInsets.all(8.0),
           child: const Text(
-            "Search Plants",
+            Strings.searchPlants,
             style: TextStyle(
               fontSize: 26,
               fontWeight: FontWeight.w700,

@@ -17,12 +17,60 @@ class Strings {
   static const search = 'Search';
   static const settings = 'Settings';
 
-  static const plant = 'plant';
-
-
   // Login and account-related messages
   static const logIntoYourAccount = 'Log into your account.';
-  static const dontHaveAnAccount = "Don't have an account?\n";
   static const signUp = 'Sign up';
-  static const orCreateAnAccountOn = ' or create an account on ';
+  static const wrongEmailOrPassword = 'Wrong email or password!';
+  static const email = 'Email';
+  static const password = 'Password';
+  static const name = 'Name';
+  static const enterYourEmail = 'Enter your email';
+  static const enterYourPassword = 'Enter your password';
+  static const enterYourName = 'Enter your name';
+  static const logIn = 'Log In';
+  static const dontHaveAccount = "Don't have an account? ";
+  static const register= 'Register';
+  static const userAlreadyExists = 'User already exists!';
+
+  //Plant related messages
+  static const thirsty = 'Thirsty! 💧';
+  static const hydrationLevel = 'Hydration Level';
+  static const waterImmediately = 'Water Immediately';
+
+  //Add Plant View
+  static const addNewPlant = 'Add New Plant';
+  static const savePlant = 'Save Plant';
+  static const plantNickname = 'Plant Nickname';
+  static const plantNicknameHint = 'e.g., Monty';
+  static const plantSpecies = 'Plant Species';
+  static const plantSpeciesHint = 'e.g., Monstera Deliciosa';
+
+  //Plant Details View
+  static const careInstructions = 'Care Instructions';
+  static const noCareInstructionsAvailable = 'No specific instructions available. Keep the soil moist and check your plant regularly.';
+  static const lastWatered = 'Last Watered';
+  static const frequency = 'Frequency';
+  static const sunlight = 'Sunlight';
+  static const hardiness= 'Hardiness';
+  static const waterNow = 'Water Now';
+  static const plantWatered = 'Plant watered! 💧';
+
+  //Edit Plant View
+  static const editPlant = 'Edit Plant';
+  static const updatePlant = 'Update Plant';
+  static const plantUpdated = 'Plant updated! 🌱';
+
+  //My Garden View
+  static const noPlantsYet = 'No plants yet';
+
+  //Search
+  static const searchHint = 'Search (e.g. Fern, Rose)';
+  static const noPlantsFound = 'No plants found';
+  static const searchPlants = 'Search Plants';
+
+  //Other
+  static const plant = 'plant';
+  static const today = 'Today';
+  static const yesterday = 'Yesterday';
+  static const addPhoto = 'Add Photo';
 }

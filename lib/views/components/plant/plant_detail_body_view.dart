@@ -5,6 +5,7 @@ import 'package:plant_keeper/views/components/plant/plant_info_row.dart';
 import 'package:plant_keeper/views/components/plant/water_plant_button.dart';
 import '../../../state/plants/models/plant.dart';
 import '../../../state/utils/date_formatter.dart';
+import '../../constants/strings.dart';
 import 'hydration_level_view.dart';
 
 class PlantDetailBodyView extends StatelessWidget {
@@ -52,7 +53,7 @@ class PlantDetailBodyView extends StatelessWidget {
 
                     const SizedBox(height: 32),
 
-                    _sectionTitle("Last Watered"),
+                    _sectionTitle(Strings.lastWatered),
                     const SizedBox(height: 12),
                     Row(
                       children: [

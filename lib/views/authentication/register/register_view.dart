@@ -62,7 +62,7 @@ class RegisterViewState extends ConsumerState<RegisterView> {
       if (current.result == AuthResult.userAlreadyExists && !current.isLoading) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text("User already exists."),
+            content: Text(Strings.userAlreadyExists),
             backgroundColor: Colors.red,
           ),
         );
@@ -96,30 +96,30 @@ class RegisterViewState extends ConsumerState<RegisterView> {
                     style: Theme.of(context).textTheme.displaySmall,
                   ),
                   const DividerWithMargins(20),
-                  const LabelView(text: 'Name'),
+                  const LabelView(text: Strings.name),
                   TextFieldView(
                     controller: _nameController,
-                    hint: 'Enter your name',
+                    hint: Strings.enterYourName,
                     icon: Icons.lock_outline,
                     obscureText: true,
                     validator: validateName,
                   ),
                   const SizedBox(height: 16),
                   // Email field
-                  const LabelView(text: 'Email'),
+                  const LabelView(text: Strings.email),
                   TextFieldView(
                     controller: _emailController,
-                    hint: 'Enter your email',
+                    hint: Strings.enterYourEmail,
                     icon: Icons.email_outlined,
                     validator: validateEmail,
                     keyboardType: TextInputType.emailAddress,
                   ),
                   const SizedBox(height: 16),
                   // Password field
-                  const LabelView(text: 'Password'),
+                  const LabelView(text: Strings.password),
                   TextFieldView(
                     controller: _passwordController,
-                    hint: 'Enter your password',
+                    hint: Strings.enterYourPassword,
                     icon: Icons.lock_outline,
                     obscureText: true,
                     validator: validatePassword,
@@ -138,7 +138,7 @@ class RegisterViewState extends ConsumerState<RegisterView> {
                       ),
                       onPressed: _attemptRegister,
                       child: const Text(
-                        "Register",
+                        Strings.register,
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 16,
@@ -148,7 +148,6 @@ class RegisterViewState extends ConsumerState<RegisterView> {
                     ),
                   ),
                   const DividerWithMargins(20),
-                  //const LoginViewSignupLinks(),
                 ],
               ),
             ),

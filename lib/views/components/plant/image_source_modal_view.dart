@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 
 import '../../../state/plants/helpers/image_picker_helper.dart';
+import '../../constants/strings.dart';
 
 class ImageSourceModalView extends StatelessWidget {
   const ImageSourceModalView({super.key});
@@ -25,7 +26,7 @@ class ImageSourceModalView extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           const Text(
-            "Add Photo",
+            Strings.addPhoto,
             style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
           ),
           const SizedBox(height: 20),

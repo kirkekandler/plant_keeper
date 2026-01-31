@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import '../../../state/plants/extensions/plant_status.dart';
 import '../../../state/plants/models/plant.dart';
+import '../../constants/strings.dart';
 
 class WaterStatusView extends StatelessWidget {
   final Plant plant;
@@ -24,7 +25,7 @@ class WaterStatusView extends StatelessWidget {
       ),
       child: Text(
         isThirsty
-            ? "Thirsty! 💧"
+            ? Strings.thirsty
             : "Water in ${daysLeft > 0 ? daysLeft : 0} days",
         style: TextStyle(
           fontSize: 11,

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../constants/strings.dart';
+
 class SearchEmptyStateView extends StatelessWidget {
   const SearchEmptyStateView({super.key});
 
@@ -12,7 +14,7 @@ class SearchEmptyStateView extends StatelessWidget {
           Icon(Icons.search_off, size: 60, color: Colors.grey),
           SizedBox(height: 10),
           Text(
-            "No plants found",
+            Strings.noPlantsFound,
             style: TextStyle(color: Colors.grey, fontSize: 16),
           ),
           Text(

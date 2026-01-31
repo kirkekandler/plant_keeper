@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../state/auth/providers/authentication_provider.dart';
+import '../../constants/strings.dart';
 import '../../dialogs/alert_dialog_model.dart';
 import '../../dialogs/logout_dialog.dart';
 
@@ -21,7 +22,7 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
         title: Padding(
           padding: const EdgeInsets.all(8.0),
           child: const Text(
-            "Settings",
+            Strings.settings,
             style: TextStyle(
               fontSize: 26,
               fontWeight: FontWeight.w700,

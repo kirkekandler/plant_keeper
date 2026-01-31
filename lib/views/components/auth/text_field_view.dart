@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:plant_keeper/views/constants/app_colors.dart';
 
 class TextFieldView extends StatelessWidget {
   final TextEditingController controller;

@@ -5,6 +5,8 @@ import 'package:plant_keeper/state/plants/models/plant.dart';
 import 'package:plant_keeper/state/plants/providers/edit_plant_provider.dart';
 import 'package:plant_keeper/views/components/plant/plant_form_view.dart';
 
+import '../constants/strings.dart';
+
 class EditPlantView extends ConsumerWidget {
   final Plant plant;
 
@@ -14,7 +16,7 @@ class EditPlantView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Edit Plant", style: TextStyle(color: Colors.black)),
+        title: const Text(Strings.editPlant, style: TextStyle(color: Colors.black)),
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: const BackButton(color: Colors.black),
@@ -23,7 +25,7 @@ class EditPlantView extends ConsumerWidget {
         padding: const EdgeInsets.all(20.0),
         child: PlantFormView(
           initialPlant: plant,
-          buttonLabel: "Update Plant",
+          buttonLabel: Strings.updatePlant,
           onSave:
               ({
                 required nickname,
@@ -48,7 +50,7 @@ class EditPlantView extends ConsumerWidget {
 
                 if (success && context.mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text("Plant updated! 🌱")),
+                    const SnackBar(content: Text(Strings.plantUpdated)),
                   );
                   context.pop();
                 }
